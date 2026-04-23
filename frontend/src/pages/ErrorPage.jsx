@@ -1,5 +1,5 @@
 import { useNavigate, useRouteError } from "react-router";
-import { useUser } from "@clerk/clerk-react";
+import { useUser } from "../hooks/useDemoAuth";
 import { Home, ArrowLeft, AlertTriangle, FileQuestion } from "lucide-react";
 
 const ErrorPage = () => {

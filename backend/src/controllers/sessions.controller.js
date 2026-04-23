@@ -157,6 +157,8 @@ export async function handleJoinSession(req, res) {
     const dbUserId = req.user._id;
     const clerkUserId = req.user.clerkId;
 
+    console.log("[JOIN] Attempting join:", { sessionId, dbUserId: dbUserId.toString(), clerkUserId });
+
     const session = await Session.findById(sessionId);
 
     if (!session) {
@@ -193,9 +195,18 @@ export async function handleJoinSession(req, res) {
       session.participantId = dbUserId;
       await session.save();
 
+      // Ensure participant exists in Stream before adding to channel
+      await upsertStreamUser({
+        id: clerkUserId,
+        name: req.user.name || "User",
+        image: req.user.profileImageUrl || "",
+      });
+
       // Add to chat channel
       const channel = chatClient.channel("messaging", session.callId);
       await channel.addMembers([clerkUserId]);
+
+      console.log("[JOIN] Added participant to chat channel:", { callId: session.callId, clerkUserId });
     }
 
     return res.status(200).json({ session });

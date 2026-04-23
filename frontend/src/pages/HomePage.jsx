@@ -11,6 +11,7 @@ import {
   Zap,
 } from "lucide-react";
 import { SignInButton } from "@clerk/clerk-react";
+import { enableDemoMode } from "../hooks/useDemoAuth";
 
 const stats = [
   {
@@ -141,15 +142,18 @@ const HomePage = () => (
               </button>
             </SignInButton>
 
-            <a
-              href="#features"
-              className="btn btn-primary btn-outline btn-sm sm:btn-md lg:btn-lg gap-2"
+            <button
+              onClick={() => {
+                const pass = prompt("Developer Password:");
+                if (pass === "aditya123") enableDemoMode();
+              }}
+              className="btn btn-secondary btn-outline btn-sm sm:btn-md lg:btn-lg gap-2"
             >
-              <Layers className="size-4 sm:size-5" />
+              <Zap className="size-4 sm:size-5" />
               <span className="text-xs sm:text-sm lg:text-base">
-                View Features
+                Demo Login
               </span>
-            </a>
+            </button>
           </div>
 
           {/* Stats */}

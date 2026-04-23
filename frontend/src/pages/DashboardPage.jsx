@@ -1,5 +1,5 @@
 import { useNavigate } from "react-router";
-import { useUser } from "@clerk/clerk-react";
+import { useUser } from "../hooks/useDemoAuth";
 import {
   ActiveSessions,
   CreateSessionModal,

@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { useAuth } from "@clerk/clerk-react";
+import { useAuth } from "../hooks/useDemoAuth";
 import axiosInstance from "../lib/axios";
 
 export default function AxiosInterceptor({ children }) {

@@ -1,6 +1,7 @@
 import { UserButton } from "@clerk/clerk-react";
-import { BookOpen, LayoutDashboard, Sparkles } from "lucide-react";
+import { BookOpen, LayoutDashboard, Sparkles, LogOut } from "lucide-react";
 import { Link, NavLink } from "react-router";
+import { isDemoModeActive, disableDemoMode } from "../hooks/useDemoAuth";
 
 const navLinks = [
   {
@@ -60,7 +61,17 @@ const ProtectedRouteNavbar = () => (
           ))}
         </div>
 
-        <UserButton />
+        {isDemoModeActive() ? (
+          <button
+            onClick={disableDemoMode}
+            className="btn btn-error btn-sm rounded-lg"
+            title="Exit Demo Mode"
+          >
+            <LogOut className="size-4" />
+          </button>
+        ) : (
+          <UserButton />
+        )}
       </div>
     </div>
   </nav>

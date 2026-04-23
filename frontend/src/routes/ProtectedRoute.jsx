@@ -1,4 +1,4 @@
-import { useUser } from "@clerk/clerk-react";
+import { useUser } from "../hooks/useDemoAuth";
 import { Navigate } from "react-router";
 
 export default function ProtectedRoute({ children }) {

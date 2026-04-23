@@ -247,7 +247,7 @@ export default function useStream(
 
       cleanup();
     };
-  }, [sessionDataLoading, session, isHost, isParticipant]);
+  }, [sessionDataLoading, session?.callId, session?.status, isHost, isParticipant]);
 
   return {
     streamVideoClient,

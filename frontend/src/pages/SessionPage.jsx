@@ -1,5 +1,5 @@
 import { useNavigate, useParams } from "react-router";
-import { useUser } from "@clerk/clerk-react";
+import { useUser } from "../hooks/useDemoAuth";
 import { useEffect, useState, useRef } from "react";
 import {
   useEndSession,
@@ -50,7 +50,7 @@ function SessionPage() {
   const joinSessionMutation = useJoinSession();
   const endSessionMutation = useEndSession();
 
-  const session = sessionData?.session || {};
+  const session = sessionData?.session || null;
   const isHost = user?.id === session?.hostId?.clerkId;
   const isParticipant = user?.id === session?.participantId?.clerkId;
 

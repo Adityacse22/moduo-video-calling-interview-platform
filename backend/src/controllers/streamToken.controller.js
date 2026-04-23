@@ -15,7 +15,7 @@ export async function handleStreamToken(req, res) {
     }
 
     console.log(`Generating Stream token for user: ${req.user.clerkId}`);
-    const token = await chatClient.createToken(req.user.clerkId);
+    const token = chatClient.createToken(req.user.clerkId);
 
     if (!token) {
       console.error("Stream token generation returned null or empty");
